@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Find mentors, InternHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .page-header { background: linear-gradient(135deg, var(--green), var(--green-dark)); color: #fff; padding: 3rem 5%; }
+    .page-header h1 { font-family: var(--font-display); font-size: 36px; font-weight: 800; margin-bottom: 0.5rem; }
+    .page-header p { color: rgba(255,255,255,0.85); font-size: 16px; }
+    .mentors-section { padding: 2.5rem 5%; max-width: 1200px; margin: 0 auto; }
+    .mentors-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem; }
+    .mentor-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; transition: transform 0.2s, box-shadow 0.2s; }
+    .mentor-card:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(0,0,0,0.1); }
+    .mentor-top { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 1rem; }
+    .mentor-avatar { width: 54px; height: 54px; border-radius: 50%; background: var(--green-light); color: var(--green-text); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; flex-shrink: 0; }
+    .mentor-name { font-size: 16px; font-weight: 600; margin-bottom: 2px; }
+    .mentor-role { font-size: 12px; color: var(--text-muted); line-height: 1.4; }
+    .mentor-company { font-size: 12px; color: var(--green); font-weight: 500; }
+    .mentor-rating { display: flex; align-items: center; gap: 4px; font-size: 12px; color: #f59e0b; margin-top: 2px; }
+    .mentor-skills { display: flex; flex-wrap: wrap; gap: 6px; margin: 1rem 0; }
+    .mentor-bio { font-size: 13px; color: var(--text-muted); line-height: 1.6; margin-bottom: 1rem; }
+    .mentor-stats { display: flex; gap: 1.5rem; font-size: 12px; color: var(--text-muted); margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+    .mentor-stat span { font-weight: 600; color: var(--text); display: block; font-size: 15px; }
+    .btn-connect { width: 100%; padding: 10px; background: var(--green); color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; font-family: var(--font-body); transition: background 0.2s; }
+    .btn-connect:hover { background: var(--green-dark); }
+    .btn-connect:disabled { background: var(--text-muted); cursor: default; }
+    .filters-row { display: flex; gap: 10px; margin-bottom: 1.5rem; flex-wrap: wrap; align-items: center; }
+    .filter-pill { padding: 7px 16px; border: 1.5px solid rgba(0,0,0,0.1); border-radius: 100px; font-size: 13px; cursor: pointer; background: #fff; font-family: var(--font-body); transition: all 0.2s; }
+    .filter-pill.active { background: var(--green); color: #fff; border-color: var(--green); }
+    .search-mentors { flex: 1; min-width: 200px; padding: 9px 14px; border: 1.5px solid rgba(0,0,0,0.1); border-radius: 100px; font-size: 13px; font-family: var(--font-body); outline: none; }
+    .search-mentors:focus { border-color: var(--green); }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">Intern<span>Hub</span></a>
+    <div class="nav-links">
+      <a href="internships.html">Internships</a>
+      <a href="mentors.html" class="active">Mentors</a>
+    </div>
+    <div class="nav-actions">
+      <a href="login.html" class="btn-ghost" data-nav="login">Log in</a>
+      <a href="register.html" class="btn-primary" data-nav="register">Sign up</a>
+    </div>
+    <button class="hamburger" aria-label="Menu">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="internships.html">Internships</a>
+    <a href="mentors.html">Mentors</a>
+    <a href="login.html">Log in</a>
+    <a href="register.html" class="btn-primary">Sign up</a>
+  </div>
+
+  <div class="page-header">
+    <h1>Find a mentor</h1>
+    <p>Professionals on the platform who can guide you. Free for students.</p>
+  </div>
+
+  <div class="mentors-section">
+    <div class="filters-row">
+      <input type="text" class="search-mentors" placeholder="Search by name, skill, organization…" id="mentorSearch" />
+      <button class="filter-pill active" data-field="all">All fields</button>
+      <button class="filter-pill" data-field="software engineering">Engineering</button>
+      <button class="filter-pill" data-field="data science">Data Science</button>
+      <button class="filter-pill" data-field="design">Design</button>
+      <button class="filter-pill" data-field="product">Product</button>
+    </div>
+    <div class="mentors-grid" id="mentorsGrid"></div>
+  </div>
+
+  <script src="api.js"></script>
+  <script src="main.js"></script>
+  <script>
+    let currentFilter = 'all';
+    let MENTORS = [];
+
+    // No sample data. Empty database shows an empty state.
+    const SAMPLE_MENTORS = [];
+
+    function skillList(s) {
+      if (Array.isArray(s)) return s;
+      return String(s || '').split(',').map(x => x.trim()).filter(Boolean);
+    }
+
+    function mentorCard(m) {
+      const skills = skillList(m.skills).slice(0, 4);
+      return `
+        <div class="mentor-card">
+          <div class="mentor-top">
+            <div class="mentor-avatar">${initials(m.name)}</div>
+            <div>
+              <div class="mentor-name">${m.name}</div>
+              <div class="mentor-role">${m.role || ''}</div>
+              <div class="mentor-company">${m.organization || ''}</div>
+              <div class="mentor-rating">★ ${Number(m.rating || 0).toFixed(1)} <span style="color:#9ca3af">(${m.sessions_count || 0} sessions)</span></div>
+            </div>
+          </div>
+          <div class="mentor-skills">${skills.map(s => `<span class="tag tag-green">${s}</span>`).join('')}</div>
+          <p class="mentor-bio">${m.bio || ''}</p>
+          <div class="mentor-stats">
+            <div class="mentor-stat"><span>${m.mentees_count || 0}</span>Mentees</div>
+            <div class="mentor-stat"><span>${m.sessions_count || 0}</span>Sessions</div>
+            <div class="mentor-stat"><span>Free</span>For students</div>
+          </div>
+          <button class="btn-connect" data-name="${m.name}">Request mentorship</button>
+        </div>`;
+    }
+
+    function render(list) {
+      const grid = document.getElementById('mentorsGrid');
+      if (!list.length) { grid.innerHTML = '<div class="empty-state">No mentors have joined yet. Check back soon.</div>'; return; }
+      grid.innerHTML = list.map(mentorCard).join('');
+      grid.querySelectorAll('.btn-connect').forEach(btn => {
+        btn.addEventListener('click', () => requestMentor(btn.dataset.name, btn));
+      });
+    }
+
+    function applyFilters() {
+      const q = document.getElementById('mentorSearch').value.toLowerCase();
+      let list = MENTORS;
+      if (currentFilter !== 'all') list = list.filter(m => (m.field || '').toLowerCase().includes(currentFilter));
+      if (q) list = list.filter(m => (m.name + m.role + m.organization + m.skills + m.field).toLowerCase().includes(q));
+      render(list);
+    }
+
+    function requestMentor(name, btn) {
+      if (!api.isLoggedIn()) { window.location.href = 'login.html'; return; }
+      btn.disabled = true;
+      btn.textContent = 'Request sent';
+      toast('Mentorship request sent to ' + name + '.', 'success');
+    }
+
+    document.querySelectorAll('.filter-pill').forEach(p => {
+      p.addEventListener('click', () => {
+        currentFilter = p.dataset.field;
+        document.querySelectorAll('.filter-pill').forEach(x => x.classList.remove('active'));
+        p.classList.add('active');
+        applyFilters();
+      });
+    });
+    document.getElementById('mentorSearch').addEventListener('input', applyFilters);
+
+    async function init() {
+      document.getElementById('mentorsGrid').innerHTML = '<div class="empty-state">Loading mentors…</div>';
+      try {
+        const data = await fetch('http://localhost:5000/mentors').then(r => r.json());
+        MENTORS = Array.isArray(data) && data.length ? data : SAMPLE_MENTORS;
+      } catch {
+        MENTORS = SAMPLE_MENTORS;
+      }
+      applyFilters();
+    }
+    init();
+  </script>
+</body>
+</html>

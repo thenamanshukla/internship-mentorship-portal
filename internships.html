@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Browse internships, InternHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .page-header { background: #111; color: #fff; padding: 3rem 5%; }
+    .page-header h1 { font-family: var(--font-display); font-size: 36px; font-weight: 800; margin-bottom: 0.5rem; }
+    .page-header p { color: rgba(255,255,255,0.6); font-size: 16px; }
+    .page-layout { display: grid; grid-template-columns: 260px 1fr; gap: 2rem; padding: 2.5rem 5%; max-width: 1200px; margin: 0 auto; }
+    .filters-panel { position: sticky; top: 80px; height: fit-content; }
+    .filter-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; margin-bottom: 1rem; }
+    .filter-title { font-size: 13px; font-weight: 600; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.5px; }
+    .filter-group { display: flex; flex-direction: column; gap: 8px; }
+    .filter-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-muted); cursor: pointer; }
+    .filter-item input[type="checkbox"] { accent-color: var(--green); width: 14px; height: 14px; cursor: pointer; }
+    .filter-range { width: 100%; accent-color: var(--green); margin-top: 8px; }
+    .range-labels { display: flex; justify-content: space-between; font-size: 11px; color: #9ca3af; margin-top: 4px; }
+    .results-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
+    .results-count { font-size: 14px; color: var(--text-muted); }
+    .sort-select { border: 1px solid rgba(0,0,0,0.1); border-radius: 8px; padding: 7px 12px; font-size: 13px; font-family: var(--font-body); outline: none; }
+    .search-top { display: flex; gap: 10px; margin-bottom: 1.5rem; }
+    .search-top input { flex: 1; padding: 10px 14px; border: 1.5px solid rgba(0,0,0,0.1); border-radius: 8px; font-size: 14px; font-family: var(--font-body); outline: none; }
+    .search-top input:focus { border-color: var(--green); }
+    .search-top button { padding: 10px 20px; background: var(--green); color: #fff; border: none; border-radius: 8px; font-size: 14px; cursor: pointer; font-family: var(--font-body); }
+    @media (max-width: 768px) { .page-layout { grid-template-columns: 1fr; } .filters-panel { position: static; } }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">Intern<span>Hub</span></a>
+    <div class="nav-links">
+      <a href="internships.html" class="active">Internships</a>
+      <a href="mentors.html">Mentors</a>
+    </div>
+    <div class="nav-actions">
+      <a href="login.html" class="btn-ghost" data-nav="login">Log in</a>
+      <a href="register.html" class="btn-primary" data-nav="register">Sign up</a>
+    </div>
+    <button class="hamburger" aria-label="Menu">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="internships.html">Internships</a>
+    <a href="mentors.html">Mentors</a>
+    <a href="login.html">Log in</a>
+    <a href="register.html" class="btn-primary">Sign up</a>
+  </div>
+
+  <div class="page-header">
+    <h1>Browse internships</h1>
+    <p>Openings from companies on the platform. Filter to find your fit.</p>
+  </div>
+
+  <div class="page-layout">
+    <aside class="filters-panel">
+      <div class="filter-card">
+        <div class="filter-title">Field / role</div>
+        <div class="filter-group" id="fieldFilters">
+          <label class="filter-item"><input type="checkbox" value="Engineering" /> Engineering</label>
+          <label class="filter-item"><input type="checkbox" value="Analytics" /> Analytics</label>
+          <label class="filter-item"><input type="checkbox" value="Design" /> Design</label>
+          <label class="filter-item"><input type="checkbox" value="Finance" /> Finance</label>
+          <label class="filter-item"><input type="checkbox" value="Marketing" /> Marketing</label>
+        </div>
+      </div>
+      <div class="filter-card">
+        <div class="filter-title">Min. stipend</div>
+        <input type="range" class="filter-range" min="0" max="30000" step="1000" value="0" id="stipendRange" />
+        <div class="range-labels"><span>$0</span><span id="stipendVal">$0+</span></div>
+      </div>
+    </aside>
+
+    <main>
+      <div class="search-top">
+        <input type="text" id="searchInput" placeholder="Search by role, company, skill…" />
+        <button id="searchBtn">Search</button>
+      </div>
+
+      <div class="results-header">
+        <div class="results-count" id="resultsCount">Loading…</div>
+        <select class="sort-select" id="sortSelect">
+          <option value="recent">Most recent</option>
+          <option value="stipend">Highest stipend</option>
+          <option value="title">Title A to Z</option>
+        </select>
+      </div>
+
+      <div class="internships-grid" id="internshipsContainer"></div>
+    </main>
+  </div>
+
+  <script src="api.js"></script>
+  <script src="main.js"></script>
+  <script>
+    let ALL = [];
+
+    function stipendNumber(s) {
+      const m = String(s || '').replace(/[^\d.]/g, '');
+      return m ? parseFloat(m) : 0;
+    }
+
+    function currentFilters() {
+      const fields = [...document.querySelectorAll('#fieldFilters input:checked')].map(c => c.value.toLowerCase());
+      const minStipend = parseInt(document.getElementById('stipendRange').value, 10);
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      return { fields, minStipend, q };
+    }
+
+    function applyAndRender() {
+      const { fields, minStipend, q } = currentFilters();
+      let list = ALL.filter(job => {
+        const hay = (job.title + ' ' + job.company_name + ' ' + (job.role || '') + ' ' + (job.skills || []).join(' ')).toLowerCase();
+        if (q && !hay.includes(q)) return false;
+        if (fields.length && !fields.some(f => (job.role || '').toLowerCase().includes(f) || hay.includes(f))) return false;
+        if (minStipend && stipendNumber(job.stipend) < minStipend) return false;
+        return true;
+      });
+
+      const sort = document.getElementById('sortSelect').value;
+      if (sort === 'stipend') list.sort((a, b) => stipendNumber(b.stipend) - stipendNumber(a.stipend));
+      else if (sort === 'title') list.sort((a, b) => a.title.localeCompare(b.title));
+      else list.sort((a, b) => (b.internship_id || 0) - (a.internship_id || 0));
+
+      renderInternships(list, 'internshipsContainer');
+      document.getElementById('resultsCount').textContent =
+        `Showing ${list.length} internship${list.length === 1 ? '' : 's'}`;
+    }
+
+    async function init() {
+      try {
+        ALL = await api.internships();
+        if (!Array.isArray(ALL) || !ALL.length) ALL = SAMPLE_INTERNSHIPS;
+      } catch {
+        ALL = SAMPLE_INTERNSHIPS;
+      }
+
+      // Prefill from URL (?q= / ?field=)
+      const params = new URLSearchParams(location.search);
+      const q = params.get('q');
+      const field = params.get('field');
+      if (q) document.getElementById('searchInput').value = q;
+      if (field) {
+        const box = [...document.querySelectorAll('#fieldFilters input')].find(c => c.value.toLowerCase() === field.toLowerCase());
+        if (box) box.checked = true;
+      }
+
+      applyAndRender();
+    }
+
+    document.getElementById('searchBtn').addEventListener('click', applyAndRender);
+    document.getElementById('searchInput').addEventListener('input', applyAndRender);
+    document.getElementById('sortSelect').addEventListener('change', applyAndRender);
+    document.querySelectorAll('#fieldFilters input').forEach(c => c.addEventListener('change', applyAndRender));
+    document.getElementById('stipendRange').addEventListener('input', e => {
+      document.getElementById('stipendVal').textContent = '$' + parseInt(e.target.value, 10).toLocaleString() + '+';
+      applyAndRender();
+    });
+
+    init();
+  </script>
+</body>
+</html>

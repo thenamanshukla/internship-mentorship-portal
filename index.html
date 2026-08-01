@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InternHub, Internships &amp; Mentorship</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">Intern<span>Hub</span></a>
+    <div class="nav-links">
+      <a href="internships.html">Internships</a>
+      <a href="mentors.html">Mentors</a>
+      <a href="#roles">For companies</a>
+      <a href="#how">How it works</a>
+    </div>
+    <div class="nav-actions">
+      <a href="login.html" class="btn-ghost" data-nav="login">Log in</a>
+      <a href="register.html" class="btn-primary" data-nav="register">Sign up</a>
+    </div>
+    <button class="hamburger" aria-label="Menu">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="internships.html">Internships</a>
+    <a href="mentors.html">Mentors</a>
+    <a href="login.html">Log in</a>
+    <a href="register.html" class="btn-primary">Sign up</a>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        New internships posted every week
+      </div>
+
+      <h1 class="hero-title">
+        Find your next<br/>
+        <em>internship.</em>
+      </h1>
+
+      <p class="hero-sub">
+        Browse openings from companies, apply in a few clicks, and connect
+        with mentors who can help you get there. Built for students.
+      </p>
+
+      <div class="search-bar">
+        <div class="search-field">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" placeholder="Search roles, skills, companies…" id="heroSearch" />
+        </div>
+        <select class="search-select" id="heroField">
+          <option>All fields</option>
+          <option>Engineering</option>
+          <option>Design</option>
+          <option>Analytics</option>
+          <option>Finance</option>
+        </select>
+        <button class="btn-primary" id="heroSearchBtn">Search</button>
+      </div>
+
+      <div class="popular-tags">
+        <span class="tag-label">Popular:</span>
+        <a href="internships.html?q=Python" class="pop-tag">Python</a>
+        <a href="internships.html?q=Design" class="pop-tag">Design</a>
+        <a href="internships.html?q=Data" class="pop-tag">Data Science</a>
+        <a href="internships.html?q=React" class="pop-tag">React</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <!--
+        ============================================================
+        HERO SLIDESHOW (moves automatically every 3.5s)
+
+        >>> PASTE YOUR CLOUDINARY IMAGE LINKS in the src="" below. <<<
+
+        Each <div class="hero-slide"> is one image. Add or remove
+        blocks to change how many images cycle; the script adapts.
+        The first slide should keep class="hero-slide active".
+        ============================================================
+      -->
+      <div class="hero-slideshow" id="heroSlideshow">
+        <div class="hero-slide active">
+          <img src="https://res.cloudinary.com/xfmdk2qp/image/upload/v1785563572/webimg3_t6w6wv.avif" alt="Slide 1" />
+        </div>
+        <div class="hero-slide">
+          <img src="https://res.cloudinary.com/xfmdk2qp/image/upload/v1785563572/webimg1_mixkmc.avif" alt="Slide 2" />
+        </div>
+        <div class="hero-slide">
+          <img src="https://res.cloudinary.com/xfmdk2qp/image/upload/v1785563572/webimg2_s51g9f.avif" alt="Slide 3" />
+        </div>
+        <div class="hero-slide">
+          <img src="https://res.cloudinary.com/xfmdk2qp/image/upload/v1785563572/wenimg3_loqnrs.avif" alt="Slide 4" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="stats-bar">
+    <div class="stat">
+      <div class="stat-num" data-target="0" id="statInternships">0</div>
+      <div class="stat-label">Active internships</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <div class="stat-num" data-target="0" id="statMentors">0</div>
+      <div class="stat-label">Mentors</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <div class="stat-num" data-target="0" id="statStudents">0</div>
+      <div class="stat-label">Registered students</div>
+    </div>
+  </div>
+
+  <!-- How it works -->
+  <section class="section" id="how">
+    <div class="section-header">
+      <span class="section-tag">How it works</span>
+      <h2>Three steps to get started</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-icon">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <h3>Create your profile</h3>
+        <p>Sign up as a student, add your branch, CGPA and skills, and upload your resume.</p>
+      </div>
+      <div class="step-arrow">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-icon">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <h3>Browse &amp; apply</h3>
+        <p>Filter internships by field, duration and stipend, then apply to the ones that fit.</p>
+      </div>
+      <div class="step-arrow">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-icon">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3>Track &amp; get mentored</h3>
+        <p>Follow each application's status and request guidance from mentors in your field.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest internships -->
+  <section class="section section-alt">
+    <div class="section-header">
+      <span class="section-tag">Opportunities</span>
+      <h2>Latest internships</h2>
+      <a href="internships.html" class="section-link">View all →</a>
+    </div>
+    <div class="internships-grid" id="featuredInternships"></div>
+  </section>
+
+  <!-- Roles -->
+  <section class="section" id="roles">
+    <div class="section-header">
+      <span class="section-tag">Who it's for</span>
+      <h2>One platform, three roles</h2>
+    </div>
+    <div class="roles-grid">
+      <div class="role-card">
+        <div class="role-icon">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
+        <h3>Students</h3>
+        <ul>
+          <li><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>Browse internship listings</li>
+          <li><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>Apply in a few clicks</li>
+          <li><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>Track application status</li>
+          <li><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>Request mentorship</li>
+        </ul>
+        <a href="register.html?role=student" class="btn-primary btn-block">Join as student</a>
+      </div>
+      <div class="role-card role-featured">
+        <div class="role-badge">Most common</div>
+        <div class="role-icon">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        </div>
+        <h3>Companies</h3>
+        <ul>
+          <li><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>Post internship openings</li>
+          <li><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>Review applications</li>
+          <li><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>Shortlist candidates</li>
+          <li><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>Schedule interviews</li>
+        </ul>
+        <a href="register.html?role=company" class="btn-primary btn-block">Join as company</a>
+      </div>
+      <div class="role-card">
+        <div class="role-icon">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3>Mentors</h3>
+        <ul>
+          <li><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>List your expertise</li>
+          <li><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>Accept mentee requests</li>
+          <li><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>Track your sessions</li>
+          <li><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>Guide students in your field</li>
+        </ul>
+        <a href="register.html?role=mentor" class="btn-primary btn-block">Join as mentor</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section section-alt">
+    <div class="section-header">
+      <span class="section-tag">Features</span>
+      <h2>What the platform does</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <h4>Search &amp; filters</h4>
+        <p>Filter internships by field, duration, work mode and minimum stipend to find the right fit.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        </div>
+        <h4>Profiles &amp; resumes</h4>
+        <p>Students keep a profile with branch, CGPA, skills and resume that companies can review.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </div>
+        <h4>Application tracking</h4>
+        <p>Every application moves through applied, shortlisted, interview and offer stages.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+        </div>
+        <h4>Post internships</h4>
+        <p>Companies publish openings with role, duration, stipend and application deadline.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <h4>Interview scheduling</h4>
+        <p>Companies schedule interviews with shortlisted candidates and record the outcome.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>
+        </div>
+        <h4>Mentorship</h4>
+        <p>Students browse mentors by field and send requests; mentors accept and track sessions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Founder note -->
+  <section class="section section-alt">
+    <div class="section-header">
+      <span class="section-tag">From the founder</span>
+      <h2>Why we started InternHub</h2>
+    </div>
+    <div class="founder">
+      <div class="founder-avatar"><img src="https://res.cloudinary.com/xfmdk2qp/image/upload/v1785563590/WhatsApp_Image_2026-05-04_at_21.00.38_jw0ezt.jpg" alt="Naman Shukla" /></div>
+      <div class="founder-body">
+        <h3><a href="https://www.linkedin.com/in/naman-shukla-11baa4328" target="_blank" rel="noopener" style="color:inherit">Naman Shukla</a></h3>
+        <div class="founder-role">Founder, CSE, NIT Mizoram</div>
+        <p>
+          As a computer science student, I saw how hard it is to find the right
+          internship and someone experienced to guide you through it. Openings are
+          scattered, applications disappear into a void, and good mentorship is
+          mostly about who you happen to know. InternHub is my attempt to put all
+          of it in one place, a simple platform where students can find real
+          opportunities, track their applications, and connect with mentors who
+          have already walked the path. I built this for students like me.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-banner">
+    <div class="cta-content">
+      <h2>Ready to get started?</h2>
+      <p>Create a free account and start applying today.</p>
+      <div class="cta-buttons">
+        <a href="register.html" class="btn-white">Create account</a>
+        <a href="internships.html" class="btn-outline-white">Browse internships</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="nav-logo">Intern<span>Hub</span></div>
+        <p>A student internship and mentorship platform. Free for students.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h5>Platform</h5>
+          <a href="internships.html">Browse internships</a>
+          <a href="mentors.html">Find mentors</a>
+          <a href="register.html?role=company">For companies</a>
+        </div>
+        <div class="footer-col">
+          <h5>Account</h5>
+          <a href="login.html">Log in</a>
+          <a href="register.html">Sign up</a>
+          <a href="dashboard.html">Dashboard</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 InternHub</span>
+      <span>Student internship &amp; mentorship portal</span>
+    </div>
+  </footer>
+
+  <script src="api.js"></script>
+  <script src="main.js"></script>
+  <script>
+    // Hero search routes to internships page with the query.
+    function goSearch() {
+      const q = document.getElementById('heroSearch').value.trim();
+      const f = document.getElementById('heroField').value;
+      const params = new URLSearchParams();
+      if (q) params.set('q', q);
+      if (f && f !== 'All fields') params.set('field', f);
+      window.location.href = 'internships.html' + (params.toString() ? '?' + params : '');
+    }
+    document.getElementById('heroSearchBtn').addEventListener('click', goSearch);
+    document.getElementById('heroSearch').addEventListener('keydown', e => { if (e.key === 'Enter') goSearch(); });
+
+    // Live platform stats from the backend.
+    api.platformStats().then(s => {
+      if (!s || !s.success) return;
+      const set = (id, v) => { const el = document.getElementById(id); if (el) { el.setAttribute('data-target', v); } };
+      set('statInternships', s.internships);
+      set('statMentors', s.mentors);
+      set('statStudents', s.students);
+      // display final values directly (no animation / flicker)
+      if (typeof animateCounters === 'function') animateCounters();
+    }).catch(() => {
+      // backend offline: stats stay at 0
+    });
+
+    // ── Hero slideshow (auto moving) ──
+    (function () {
+      const slides = Array.from(document.querySelectorAll('#heroSlideshow .hero-slide'));
+      if (slides.length < 2) return;
+      let index = 0;
+      function go(i) {
+        index = (i + slides.length) % slides.length;
+        slides.forEach((s, n) => s.classList.toggle('active', n === index));
+      }
+      // Auto advance every 3.5s
+      setInterval(() => go(index + 1), 3500);
+    })();
+  </script>
+</body>
+</html>

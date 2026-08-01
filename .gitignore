@@ -1,0 +1,19 @@
+# Python
+backend/.venv/
+**/__pycache__/
+*.pyc
+
+# Environment / secrets
+backend/.env
+.env
+
+# Database
+*.db
+backend/instance/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

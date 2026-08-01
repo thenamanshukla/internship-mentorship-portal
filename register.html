@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign up, InternHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body { background: #f9fafb; min-height: 100vh; display: flex; flex-direction: column; }
+    .auth-page { flex: 1; display: flex; align-items: center; justify-content: center; padding: 2rem; }
+    .auth-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 2.5rem; width: 100%; max-width: 460px; box-shadow: 0 8px 40px rgba(0,0,0,0.08); }
+    .auth-title { font-family: var(--font-display); font-size: 26px; font-weight: 800; text-align: center; margin-bottom: 0.5rem; }
+    .auth-sub { font-size: 14px; color: var(--text-muted); text-align: center; margin-bottom: 2rem; }
+    .role-selector { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 1.5rem; }
+    .role-opt { border: 1.5px solid rgba(0,0,0,0.1); border-radius: 10px; padding: 16px 8px; text-align: center; cursor: pointer; transition: all 0.2s; }
+    .role-opt:hover { border-color: var(--green); }
+    .role-opt.selected { border-color: var(--green); background: var(--green-light); }
+    .role-opt .r-icon { color: var(--green); display: flex; justify-content: center; margin-bottom: 8px; }
+    .role-opt .r-label { font-size: 12px; font-weight: 600; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-group { margin-bottom: 1.1rem; }
+    .form-group label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; }
+    .form-group input, .form-group select { width: 100%; padding: 11px 14px; border: 1.5px solid rgba(0,0,0,0.1); border-radius: 8px; font-size: 14px; font-family: var(--font-body); outline: none; transition: border-color 0.2s; background: #fff; }
+    .form-group input:focus, .form-group select:focus { border-color: var(--green); }
+    .btn-auth { width: 100%; padding: 13px; background: var(--green); color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; font-family: var(--font-body); transition: background 0.2s; margin-top: 0.5rem; }
+    .btn-auth:hover { background: var(--green-dark); }
+    .btn-auth:disabled { background: var(--text-muted); cursor: default; }
+    .terms { font-size: 12px; color: #9ca3af; text-align: center; margin-top: 1rem; }
+    .terms a { color: var(--green); }
+    .auth-switch { text-align: center; margin-top: 1.5rem; font-size: 14px; color: var(--text-muted); }
+    .auth-switch a { color: var(--green); font-weight: 500; }
+    .step-label { font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--green); margin-bottom: 0.5rem; }
+    .error-msg { background: var(--red-light); color: var(--red-text); border: 1px solid #fecaca; border-radius: 8px; padding: 10px 14px; font-size: 13px; margin-bottom: 1rem; display: none; }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">Intern<span>Hub</span></a>
+    <div style="font-size:14px;color:var(--text-muted);">Have an account? <a href="login.html" style="color:var(--green);font-weight:500;">Log in</a></div>
+  </nav>
+
+  <div class="auth-page">
+    <div class="auth-card">
+      <h1 class="auth-title">Create your account</h1>
+      <p class="auth-sub">Free for students. No credit card needed.</p>
+
+      <div class="error-msg" id="errorMsg"></div>
+
+      <div class="step-label">I am a</div>
+      <div class="role-selector">
+        <div class="role-opt selected" data-role="student">
+          <div class="r-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+          <div class="r-label">Student</div>
+        </div>
+        <div class="role-opt" data-role="company">
+          <div class="r-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
+          <div class="r-label">Company</div>
+        </div>
+        <div class="role-opt" data-role="mentor">
+          <div class="r-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg></div>
+          <div class="r-label">Mentor</div>
+        </div>
+      </div>
+
+      <!-- Name: student/mentor use first+last, company uses org name -->
+      <div id="personName">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First name</label>
+            <input type="text" id="firstName" placeholder="Alex" />
+          </div>
+          <div class="form-group">
+            <label>Last name</label>
+            <input type="text" id="lastName" placeholder="Kumar" />
+          </div>
+        </div>
+      </div>
+
+      <div id="companyName" style="display:none">
+        <div class="form-group">
+          <label>Company name</label>
+          <input type="text" id="orgName" placeholder="Tech Solutions Inc" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="email" placeholder="you@example.com" />
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="password" placeholder="At least 8 characters" />
+      </div>
+
+      <button class="btn-auth" id="registerBtn">Create account</button>
+
+      <p class="terms">By signing up you agree to our <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.</p>
+      <div class="auth-switch">Already have an account? <a href="login.html">Log in</a></div>
+    </div>
+  </div>
+
+  <script src="api.js"></script>
+  <script>
+    let selectedRole = 'student';
+    const errorMsg = document.getElementById('errorMsg');
+    const btn = document.getElementById('registerBtn');
+
+    function showError(msg) { errorMsg.textContent = msg; errorMsg.style.display = 'block'; }
+
+    function selectRole(role) {
+      selectedRole = role;
+      document.querySelectorAll('.role-opt').forEach(o => o.classList.toggle('selected', o.dataset.role === role));
+      document.getElementById('personName').style.display = role === 'company' ? 'none' : 'block';
+      document.getElementById('companyName').style.display = role === 'company' ? 'block' : 'none';
+    }
+
+    document.querySelectorAll('.role-opt').forEach(o => o.addEventListener('click', () => selectRole(o.dataset.role)));
+
+    // Preselect role from ?role= in URL
+    const roleParam = new URLSearchParams(location.search).get('role');
+    if (['student', 'company', 'mentor'].includes(roleParam)) selectRole(roleParam);
+
+    async function handleRegister() {
+      errorMsg.style.display = 'none';
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+
+      let name;
+      if (selectedRole === 'company') {
+        name = document.getElementById('orgName').value.trim();
+      } else {
+        const fn = document.getElementById('firstName').value.trim();
+        const ln = document.getElementById('lastName').value.trim();
+        name = (fn + ' ' + ln).trim();
+      }
+
+      if (!name || !email || !password) { showError('Please fill in all fields.'); return; }
+      if (password.length < 8) { showError('Password must be at least 8 characters.'); return; }
+
+      btn.disabled = true; btn.textContent = 'Creating…';
+      try {
+        const res = await api.register({ name, email, password, role: selectedRole });
+        if (res.success) {
+          // Auto log in after registering
+          const login = await api.login(email, password);
+          window.location.href = login.success ? 'dashboard.html' : 'login.html';
+        } else {
+          showError(res.error || 'Could not create account.');
+        }
+      } catch (err) {
+        showError(err.message.includes('fetch') || err.message.includes('Failed')
+          ? 'Cannot reach the server. Is the backend running on port 5000?'
+          : err.message);
+      } finally {
+        btn.disabled = false; btn.textContent = 'Create account';
+      }
+    }
+
+    btn.addEventListener('click', handleRegister);
+    document.addEventListener('keydown', e => { if (e.key === 'Enter') handleRegister(); });
+  </script>
+</body>
+</html>

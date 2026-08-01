@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard, InternHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body { background: #f9fafb; }
+    .dash-layout { display: grid; grid-template-columns: 240px 1fr; min-height: calc(100vh - 64px); }
+    .sidebar { background: #fff; border-right: 1px solid var(--border); padding: 1.5rem; display: flex; flex-direction: column; }
+    .sidebar-user { display: flex; align-items: center; gap: 10px; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+    .user-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--green-light); color: var(--green-text); display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; flex-shrink: 0; }
+    .user-name { font-size: 14px; font-weight: 600; }
+    .user-role { font-size: 11px; color: var(--text-muted); margin-top: 1px; text-transform: capitalize; }
+    .sidebar-nav { display: flex; flex-direction: column; gap: 4px; }
+    .nav-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; font-size: 14px; color: var(--text-muted); cursor: pointer; transition: all 0.2s; font-weight: 500; }
+    .nav-item:hover { background: #f9fafb; color: var(--text); }
+    .nav-item.active { background: var(--green-light); color: var(--green-text); }
+    .nav-item svg { flex-shrink: 0; }
+    .dash-main { padding: 2rem 2.5rem; }
+    .dash-greeting { margin-bottom: 2rem; }
+    .dash-greeting h1 { font-family: var(--font-display); font-size: 28px; font-weight: 800; }
+    .dash-greeting p { color: var(--text-muted); font-size: 15px; margin-top: 4px; }
+    .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 2rem; }
+    .stat-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; }
+    .stat-card-num { font-family: var(--font-display); font-size: 32px; font-weight: 800; margin-bottom: 2px; }
+    .stat-card-label { font-size: 12px; color: var(--text-muted); }
+    .section-title { font-family: var(--font-display); font-size: 18px; font-weight: 700; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; }
+    .section-title a { font-size: 13px; font-weight: 500; color: var(--green); font-family: var(--font-body); cursor: pointer; }
+    .apps-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 2rem; }
+    .app-item { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.25rem; display: flex; align-items: center; gap: 1rem; }
+    .app-logo { width: 40px; height: 40px; border-radius: 8px; background: #f9fafb; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; color: var(--green); flex-shrink: 0; }
+    .app-info { flex: 1; }
+    .app-role { font-size: 14px; font-weight: 600; }
+    .app-company { font-size: 12px; color: var(--text-muted); margin-top: 1px; }
+    .app-status { padding: 4px 12px; border-radius: 100px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+    .status-applied { background: var(--blue-light); color: var(--blue-text); }
+    .status-shortlisted { background: var(--green-light); color: var(--green-text); }
+    .status-interview { background: var(--amber-light); color: var(--amber-text); }
+    .status-rejected { background: var(--red-light); color: var(--red-text); }
+    .panel { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; }
+    .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .field-label { font-size: 12px; color: #9ca3af; margin-bottom: 4px; }
+    .field-value { font-size: 14px; font-weight: 500; }
+    .form-inline label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; }
+    .form-inline input, .form-inline select { width: 100%; padding: 10px 12px; border: 1.5px solid rgba(0,0,0,0.1); border-radius: 8px; font-size: 14px; font-family: var(--font-body); outline: none; margin-bottom: 1rem; }
+    .form-inline input:focus, .form-inline select:focus { border-color: var(--green); }
+    .btn-solid { padding: 10px 20px; background: var(--green); color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; font-family: var(--font-body); }
+    .btn-solid:hover { background: var(--green-dark); }
+    .btn-sm { padding: 5px 14px; background: var(--green); color: #fff; border: none; border-radius: 6px; font-size: 12px; cursor: pointer; font-family: var(--font-body); }
+    .btn-outline { padding: 5px 14px; background: #fff; color: var(--text); border: 1px solid var(--border); border-radius: 6px; font-size: 12px; cursor: pointer; font-family: var(--font-body); }
+    .hidden { display: none; }
+    @media (max-width: 768px) {
+      .dash-layout { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .stats-row { grid-template-columns: 1fr 1fr; }
+      .field-grid { grid-template-columns: 1fr; }
+      .dash-main { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">Intern<span>Hub</span></a>
+    <div class="nav-links">
+      <a href="internships.html">Internships</a>
+      <a href="mentors.html">Mentors</a>
+    </div>
+    <div class="nav-actions">
+      <span id="navUserName" style="font-size:14px;color:var(--text-muted)"></span>
+      <button class="btn-ghost" id="logoutBtn">Log out</button>
+    </div>
+  </nav>
+
+  <div class="dash-layout">
+    <aside class="sidebar">
+      <div class="sidebar-user">
+        <div class="user-avatar" id="sidebarAvatar">?</div>
+        <div>
+          <div class="user-name" id="sidebarName">Loading…</div>
+          <div class="user-role" id="sidebarRole">Member</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav" id="sidebarNav"></nav>
+      <div style="margin-top:auto;padding-top:1rem;border-top:1px solid var(--border)">
+        <div class="nav-item" id="sidebarLogout">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Log out
+        </div>
+      </div>
+    </aside>
+
+    <main class="dash-main" id="dashMain">
+      <div class="empty-state">Loading dashboard…</div>
+    </main>
+  </div>
+
+  <script src="api.js"></script>
+  <script src="main.js"></script>
+  <script>
+    const user = api.currentUser();
+    if (!api.isLoggedIn() || !user) window.location.href = 'login.html';
+
+    const ICON = {
+      home: '<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
+      list: '<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>',
+      search: '<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+      user: '<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+      users: '<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>',
+      plus: '<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
+      calendar: '<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+    };
+
+    // Header + sidebar chrome
+    function initChrome() {
+      const inits = initials(user.name);
+      document.getElementById('sidebarAvatar').textContent = inits;
+      document.getElementById('sidebarName').textContent = user.name;
+      document.getElementById('sidebarRole').textContent = user.role;
+      document.getElementById('navUserName').textContent = user.name;
+    }
+
+    function buildSidebar(items) {
+      const nav = document.getElementById('sidebarNav');
+      nav.innerHTML = items.map((it, i) =>
+        `<div class="nav-item ${i === 0 ? 'active' : ''}" data-tab="${it.tab}" ${it.href ? `data-href="${it.href}"` : ''}>${it.icon} ${it.label}</div>`
+      ).join('');
+      nav.querySelectorAll('.nav-item').forEach(el => {
+        el.addEventListener('click', () => {
+          if (el.dataset.href) { window.location.href = el.dataset.href; return; }
+          nav.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+          el.classList.add('active');
+          showTab(el.dataset.tab);
+        });
+      });
+    }
+
+    function showTab(tab) {
+      document.querySelectorAll('[data-panel]').forEach(p => {
+        p.classList.toggle('hidden', p.dataset.panel !== tab);
+      });
+    }
+
+    function logout() { api.logout(); window.location.href = 'index.html'; }
+    document.getElementById('logoutBtn').addEventListener('click', logout);
+    document.getElementById('sidebarLogout').addEventListener('click', logout);
+
+    /* ---------- STUDENT DASHBOARD ---------- */
+    async function renderStudent() {
+      buildSidebar([
+        { tab: 'overview', label: 'Overview', icon: ICON.home },
+        { tab: 'applications', label: 'My applications', icon: ICON.list },
+        { label: 'Browse internships', icon: ICON.search, href: 'internships.html', tab: 'x1' },
+        { label: 'Find a mentor', icon: ICON.users, href: 'mentors.html', tab: 'x2' },
+        { tab: 'profile', label: 'My profile', icon: ICON.user },
+      ]);
+
+      let profile = null, skills = [];
+      if (user.student_id) {
+        try { profile = await api.student(user.student_id); } catch {}
+        try { skills = await api.studentSkills(user.student_id); } catch {}
+      }
+
+      const main = document.getElementById('dashMain');
+      main.innerHTML = `
+        <div data-panel="overview">
+          <div class="dash-greeting">
+            <h1>Welcome, ${user.name.split(' ')[0]}</h1>
+            <p>Here's an overview of your internship search.</p>
+          </div>
+          <div class="stats-row">
+            <div class="stat-card"><div class="stat-card-num" style="color:var(--green)" id="sApplied">0</div><div class="stat-card-label">Applications</div></div>
+            <div class="stat-card"><div class="stat-card-num" style="color:var(--blue-text)" id="sShort">0</div><div class="stat-card-label">Shortlisted</div></div>
+            <div class="stat-card"><div class="stat-card-num" style="color:var(--amber-text)" id="sInt">0</div><div class="stat-card-label">Interviews</div></div>
+            <div class="stat-card"><div class="stat-card-num" style="color:var(--green-dark)" id="sSkills">${skills.length}</div><div class="stat-card-label">Skills listed</div></div>
+          </div>
+          <div class="section-title">Recommended internships <a data-goto="internships.html">View all →</a></div>
+          <div class="internships-grid" id="dashInternships"></div>
+        </div>
+
+        <div data-panel="applications" class="hidden">
+          <div class="dash-greeting"><h1>My applications</h1><p>Track the status of every application.</p></div>
+          <div class="apps-list" id="appsList"><div class="empty-state">You haven't applied to anything yet.</div></div>
+        </div>
+
+        <div data-panel="profile" class="hidden">
+          <div class="dash-greeting"><h1>My profile</h1><p>Keep your details up to date.</p></div>
+          <div class="panel" style="max-width:600px">
+            <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border)">
+              <div class="user-avatar" style="width:64px;height:64px;font-size:22px">${initials(user.name)}</div>
+              <div><div style="font-size:20px;font-weight:700">${user.name}</div><div style="font-size:13px;color:var(--text-muted)">${user.email}</div></div>
+            </div>
+            <div class="field-grid">
+              <div><div class="field-label">Branch</div><div class="field-value">${profile?.branch || 'Not set'}</div></div>
+              <div><div class="field-label">CGPA</div><div class="field-value">${profile?.cgpa ? profile.cgpa + ' / 10' : 'Not set'}</div></div>
+              <div><div class="field-label">Resume</div><div class="field-value">${profile?.resume ? `<a href="${profile.resume}" style="color:var(--green)">View resume</a>` : 'Not uploaded'}</div></div>
+              <div><div class="field-label">Skills</div><div class="field-value">${skills.length ? skills.map(s => s.skill_name).join(', ') : 'None listed'}</div></div>
+            </div>
+          </div>
+        </div>`;
+
+      main.querySelectorAll('[data-goto]').forEach(a => a.addEventListener('click', () => window.location.href = a.dataset.goto));
+      loadInternships('dashInternships', 3);
+
+      // Load real applications and populate stats + list
+      try {
+        const apps = await api.myApplications();
+        if (Array.isArray(apps)) {
+          const norm = s => (s || 'applied').toLowerCase();
+          document.getElementById('sApplied').textContent = apps.length;
+          document.getElementById('sShort').textContent = apps.filter(a => norm(a.status) === 'shortlisted').length;
+          document.getElementById('sInt').textContent = apps.filter(a => norm(a.status) === 'interview').length;
+
+          const list = document.getElementById('appsList');
+          if (apps.length) {
+            list.innerHTML = apps.map(a => {
+              const st = norm(a.status);
+              const label = st.charAt(0).toUpperCase() + st.slice(1);
+              const date = a.applied_date ? new Date(a.applied_date).toLocaleDateString() : '';
+              return `<div class="app-item">
+                <div class="app-logo">${initials(a.company_name)}</div>
+                <div class="app-info"><div class="app-role">${a.title}</div>
+                  <div class="app-company">${a.company_name}, ${formatStipend(a.stipend)}</div></div>
+                <span class="app-status status-${st}">${label}</span>
+                <div style="font-size:11px;color:#9ca3af">${date}</div>
+              </div>`;
+            }).join('');
+          }
+        }
+      } catch { /* not logged in as student or backend offline */ }
+    }
+
+    /* ---------- COMPANY DASHBOARD ---------- */
+    async function renderCompany() {
+      buildSidebar([
+        { tab: 'overview', label: 'Overview', icon: ICON.home },
+        { tab: 'post', label: 'Post internship', icon: ICON.plus },
+        { tab: 'listings', label: 'My listings', icon: ICON.list },
+      ]);
+
+      let jobs = [];
+      try { jobs = await api.internships(); } catch {}
+
+      const main = document.getElementById('dashMain');
+      main.innerHTML = `
+        <div data-panel="overview">
+          <div class="dash-greeting"><h1>${user.name}</h1><p>Manage your internship postings and applicants.</p></div>
+          <div class="stats-row">
+            <div class="stat-card"><div class="stat-card-num" style="color:var(--green)">${jobs.length}</div><div class="stat-card-label">Total listings</div></div>
+            <div class="stat-card"><div class="stat-card-num" style="color:var(--blue-text)">0</div><div class="stat-card-label">Applicants</div></div>
+            <div class="stat-card"><div class="stat-card-num" style="color:var(--amber-text)">0</div><div class="stat-card-label">Interviews</div></div>
+            <div class="stat-card"><div class="stat-card-num" style="color:var(--green-dark)">0</div><div class="stat-card-label">Offers</div></div>
+          </div>
+          <div class="section-title">Recent listings <a data-tab-goto="listings">View all →</a></div>
+          <div class="internships-grid" id="companyJobs"></div>
+        </div>
+
+        <div data-panel="post" class="hidden">
+          <div class="dash-greeting"><h1>Post an internship</h1><p>Publish a new opening for students to apply to.</p></div>
+          <div class="panel form-inline" style="max-width:560px">
+            <label>Title</label>
+            <input type="text" id="jobTitle" placeholder="Software Engineering Intern" />
+            <label>Role / field</label>
+            <select id="jobRole">
+              <option>Engineering</option><option>Analytics</option><option>Design</option>
+              <option>Finance</option><option>Marketing</option>
+            </select>
+            <label>Stipend</label>
+            <input type="text" id="jobStipend" placeholder="25000" />
+            <label>Application deadline</label>
+            <input type="date" id="jobDeadline" />
+            <button class="btn-solid" id="postJobBtn">Publish internship</button>
+          </div>
+        </div>
+
+        <div data-panel="listings" class="hidden">
+          <div class="dash-greeting"><h1>My listings</h1><p>All internships posted on the platform.</p></div>
+          <div class="internships-grid" id="allListings"></div>
+        </div>`;
+
+      renderInternships(jobs.length ? jobs.slice(0, 3) : SAMPLE_INTERNSHIPS.slice(0, 3), 'companyJobs');
+      renderInternships(jobs.length ? jobs : SAMPLE_INTERNSHIPS, 'allListings');
+      main.querySelectorAll('[data-tab-goto]').forEach(a => a.addEventListener('click', () => {
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.tab === a.dataset.tabGoto));
+        showTab(a.dataset.tabGoto);
+      }));
+
+      document.getElementById('postJobBtn').addEventListener('click', async () => {
+        const title = document.getElementById('jobTitle').value.trim();
+        const role = document.getElementById('jobRole').value;
+        const stipend = document.getElementById('jobStipend').value.trim();
+        const deadline = document.getElementById('jobDeadline').value;
+        if (!title) { toast('Please enter a title.', 'error'); return; }
+        const btn = document.getElementById('postJobBtn');
+        btn.disabled = true; btn.textContent = 'Publishing…';
+        try {
+          const res = await api.createInternship({ title, role, stipend, deadline: deadline || null });
+          if (res.success) { toast('Internship published.', 'success'); setTimeout(() => location.reload(), 900); }
+          else { toast(res.error || 'Could not publish.', 'error'); btn.disabled = false; btn.textContent = 'Publish internship'; }
+        } catch (err) { toast(err.message, 'error'); btn.disabled = false; btn.textContent = 'Publish internship'; }
+      });
+    }
+
+    /* ---------- MENTOR DASHBOARD ---------- */
+    async function renderMentor() {
+      buildSidebar([
+        { tab: 'overview', label: 'Overview', icon: ICON.home },
+        { tab: 'requests', label: 'Mentee requests', icon: ICON.users },
+        { tab: 'profile', label: 'My profile', icon: ICON.user },
+      ]);
+
+      const main = document.getElementById('dashMain');
+      main.innerHTML = `
+        <div data-panel="overview">
+          <div class="dash-greeting"><h1>${user.name}</h1><p>Your mentorship activity at a glance.</p></div>
+          <div class="stats-row">
+            <div class="stat-card"><div class="stat-card-num" style="color:var(--green)">0</div><div class="stat-card-label">Active mentees</div></div>
+            <div class="stat-card"><div class="stat-card-num" style="color:var(--blue-text)">0</div><div class="stat-card-label">Pending requests</div></div>
+            <div class="stat-card"><div class="stat-card-num" style="color:var(--amber-text)">0</div><div class="stat-card-label">Sessions done</div></div>
+            <div class="stat-card"><div class="stat-card-num" style="color:var(--green-dark)">5.0</div><div class="stat-card-label">Rating</div></div>
+          </div>
+          <div class="panel">
+            <div class="section-title" style="font-size:16px">Getting started</div>
+            <p style="font-size:14px;color:var(--text-muted);line-height:1.7">
+              Complete your mentor profile so students can find you by field and skills. Once students
+              send mentorship requests, they'll appear under <strong>Mentee requests</strong> where you can accept or decline.
+            </p>
+          </div>
+        </div>
+
+        <div data-panel="requests" class="hidden">
+          <div class="dash-greeting"><h1>Mentee requests</h1><p>Students who have asked for your guidance.</p></div>
+          <div class="apps-list"><div class="empty-state">No pending requests yet.</div></div>
+        </div>
+
+        <div data-panel="profile" class="hidden">
+          <div class="dash-greeting"><h1>My profile</h1><p>Keep your expertise up to date.</p></div>
+          <div class="panel" style="max-width:600px">
+            <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border)">
+              <div class="user-avatar" style="width:64px;height:64px;font-size:22px">${initials(user.name)}</div>
+              <div><div style="font-size:20px;font-weight:700">${user.name}</div><div style="font-size:13px;color:var(--text-muted)">${user.email}</div></div>
+            </div>
+            <div class="field-grid">
+              <div><div class="field-label">Organization</div><div class="field-value">Not set</div></div>
+              <div><div class="field-label">Field</div><div class="field-value">Not set</div></div>
+              <div><div class="field-label">Skills</div><div class="field-value">None listed</div></div>
+              <div><div class="field-label">Rating</div><div class="field-value">5.0</div></div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    // Boot
+    (async function () {
+      initChrome();
+      if (user.role === 'student') await renderStudent();
+      else if (user.role === 'company') await renderCompany();
+      else if (user.role === 'mentor') await renderMentor();
+      else document.getElementById('dashMain').innerHTML = '<div class="empty-state">Unknown role.</div>';
+    })();
+  </script>
+</body>
+</html>
